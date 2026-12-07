@@ -24,6 +24,8 @@ class PolicyItem(BaseModel):
     premium_amount: Decimal
     coverage_limit: Decimal
     deductible_amount: Decimal
+    coverage_level: str = "BASIC"
+    current_version: int = 1
 
 
 @router.get("", response_model=list[PolicyItem])
@@ -57,6 +59,8 @@ def list_policies(
             "premium_amount": p.premium_amount,
             "coverage_limit": p.coverage_limit,
             "deductible_amount": p.deductible_amount,
+            "coverage_level": p.coverage_level,
+            "current_version": p.current_version,
         }
         for p in policies
     ]

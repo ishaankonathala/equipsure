@@ -1,8 +1,11 @@
 import io
+import logging
 from typing import Any
 import uuid
 
 from PIL import Image, ImageFilter
+
+logger = logging.getLogger(__name__)
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -82,10 +85,23 @@ def get_or_create_fingerprint(
         return fp
 
     raw_bytes = read_document(doc.storage_name)
-    with Image.open(io.BytesIO(raw_bytes)) as img:
-        width, height = img.size
-        dh = dhash(img)
-        bs = blur_score(img)
+    try:
+        with Image.open(io.BytesIO(raw_bytes)) as img:
+            img.load()  # force full decode so truncated files raise here
+            width, height = img.size
+            dh = dhash(img)
+            bs = blur_score(img)
+    except (OSError, Image.UnidentifiedImageError) as exc:
+        # Corrupted, truncated, or unrecognised image — do not fingerprint.
+        # Return None so callers can flag the document as unreadable.
+        import logging
+        logging.getLogger(__name__).warning(
+            "Could not fingerprint document %s (%s): %s",
+            doc.id,
+            doc.original_filename,
+            exc,
+        )
+        return None
 
     fp = ImageFingerprint(
         id=uuid.uuid4(),
@@ -154,6 +170,19 @@ def analyze_claim_image_flags(
             continue
 
         fp = get_or_create_fingerprint(session, doc)
+
+        if fp is None:
+            # Corrupted, truncated, or unreadable image — flag it explicitly.
+            doc_results.append(
+                {
+                    "document_id": str(doc.id),
+                    "original_filename": doc.original_filename,
+                    "flags": ["Image file is corrupted or unreadable"],
+                    "note": "Fingerprinting skipped: file could not be decoded",
+                }
+            )
+            continue
+
         flags: list[str] = []
 
         if doc.sha256 in other_sha256_set:

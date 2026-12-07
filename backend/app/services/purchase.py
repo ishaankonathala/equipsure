@@ -6,7 +6,7 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import BillingRecord, Equipment, Policy, PolicyEquipment, PremiumQuote, User
+from app.models import BillingRecord, Equipment, Policy, PolicyEquipment, PolicyVersion, PremiumQuote, User
 from app.models.enums import BillingStatus, PolicyStatus
 
 
@@ -43,6 +43,8 @@ def purchase_quote(session: Session, quote: PremiumQuote, user: User) -> dict:
         premium_amount=quote.total,
         deductible_amount=Decimal("500.00"),
         coverage_limit=quote.sum_insured,
+        coverage_level=quote.cover,
+        current_version=1,
     )
     session.add(policy)
     session.flush()
@@ -59,8 +61,41 @@ def purchase_quote(session: Session, quote: PremiumQuote, user: User) -> dict:
     policy_equipment = PolicyEquipment(
         policy_id=policy.id,
         equipment_id=equipment.id,
+        sum_insured=quote.sum_insured,
+        age_years=quote.age_years,
     )
     session.add(policy_equipment)
+    session.flush()
+
+    session.add(PolicyVersion(
+        policy_id=policy.id,
+        version_number=1,
+        endorsement_id=None,
+        policy_snapshot={
+            "policy_number": policy.policy_number,
+            "status": policy.status,
+            "start_date": today.isoformat(),
+            "end_date": end_date.isoformat(),
+            "sum_insured": str(quote.sum_insured),
+            "coverage_level": quote.cover,
+            "annual_premium": str(quote.total),
+            "deductible_amount": str(policy.deductible_amount),
+            "equipment": [{
+                "id": str(equipment.id),
+                "category": equipment.category,
+                "description": equipment.description,
+                "serial_number": equipment.serial_number,
+                "purchase_date": equipment.purchase_date.isoformat() if equipment.purchase_date else None,
+                "sum_insured": str(quote.sum_insured),
+                "age_years": quote.age_years,
+            }],
+        },
+        sum_insured=quote.sum_insured,
+        coverage_level=quote.cover,
+        annual_premium=quote.total,
+        effective_from=today,
+        created_by_user_id=user.id,
+    ))
 
     billing_record = BillingRecord(
         id=uuid.uuid4(),

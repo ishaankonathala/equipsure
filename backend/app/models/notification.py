@@ -12,7 +12,7 @@ class Notification(Base):
     __tablename__ = "notifications"
     __table_args__ = (
         CheckConstraint(
-            "kind IN ('CLAIM_STATUS_CHANGED')",
+            "kind IN ('CLAIM_STATUS_CHANGED', 'ENDORSEMENT_STATUS_CHANGED')",
             name="ck_notifications_kind",
         ),
         CheckConstraint(
@@ -31,6 +31,12 @@ class Notification(Base):
     claim_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
         ForeignKey("claims.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True,
+    )
+    endorsement_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("endorsement_requests.id", ondelete="RESTRICT"),
         nullable=True,
         index=True,
     )

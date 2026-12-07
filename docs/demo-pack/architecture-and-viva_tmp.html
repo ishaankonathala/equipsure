@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>architecture-and-viva.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="equipsure--architecture-explanation--viva-preparation-guide">EquipSure — Architecture Explanation &amp; Viva Preparation Guide</h1>
+<hr>
+<h2 id="1-plain-language-architecture-explanation">1. Plain-Language Architecture Explanation</h2>
+<p>EquipSure is a three-tier web application that models how a commercial equipment insurance carrier handles breakdown claims for small businesses (such as cafés):</p>
+<ol>
+<li>
+<p><strong>Presentation Layer (React + TypeScript SPA):</strong></p>
+<ul>
+<li>Policyholders sign in to register claims, upload invoices/photos, track verification and settlement progress, withdraw open claims, message claim officers, and ask policy-coverage questions.</li>
+<li>Insurance officers (<code>OPS</code> and <code>ADMIN</code>) sign in to review simulated Guidewire PolicyCenter and BillingCenter verification results, inspect and download uploaded documents, request advisory AI clause assessments, assign investigators, approve or reject claims, and record/complete simulated settlements.</li>
+<li>The JWT access token is stored strictly in React memory (<code>App.tsx</code> state)—never in <code>localStorage</code>—to reduce XSS token-theft exposure.</li>
+</ul>
+</li>
+<li>
+<p><strong>Application &amp; Domain Layer (FastAPI + SQLAlchemy Services):</strong></p>
+<ul>
+<li><strong>Authentication &amp; Authorization (<code>core/security.py</code>, <code>core/deps.py</code>):</strong> Verifies bcrypt password hashes and signed HS256 JWT tokens, then resolves the active <code>User</code> row from PostgreSQL on every request.</li>
+<li><strong>Simulated Guidewire Adapters (<code>integrations/</code>):</strong>
+<ul>
+<li><code>MockPolicyCenter</code> (<code>MOCK_POLICYCENTER</code>) verifies policy existence, <code>ACTIVE</code> status, coverage dates, and equipment links (<code>policy_equipment</code>).</li>
+<li><code>MockBillingCenter</code> (<code>MOCK_BILLINGCENTER</code>) evaluates billing periods (<code>billing_records</code>) as of the incident/submission date to determine if the account is <code>PAID</code>, <code>DUE</code>, or <code>OVERDUE</code>.</li>
+<li><code>MockClaimCenter</code> (<code>MOCK_CLAIMCENTER</code>) verifies claim reference uniqueness (<code>CLM-XXXXXX</code>), retrieves status history, and backs simulated settlement tracking (<code>STL-XXXXXX</code>).</li>
+</ul>
+</li>
+<li><strong>Workflow Engine (<code>workflow/transitions.py</code>, <code>workflow/service.py</code>):</strong> Enforces a deterministic 12-state finite state machine, writes an immutable <code>ClaimEvent</code> on every status change, and generates in-app <code>Notification</code> rows for all active policyholders of the business.</li>
+<li><strong>Advisory AI Layer (<code>ai/</code>, <code>services/assistant.py</code>, <code>services/assessment_service.py</code>):</strong> Provides keyword-retrieved policy clause Q&amp;A and structured officer claim assessments validated against approved clause IDs (<code>advisory_only: true</code>). Runs deterministically in <code>fake</code> mode by default.</li>
+</ul>
+</li>
+<li>
+<p><strong>Persistence Layer (PostgreSQL 16 + Local Private Disk Storage):</strong></p>
+<ul>
+<li>PostgreSQL enforces relational foreign keys, check constraints (such as paired assignment fields and settlement status/timestamp pairing), unique constraints, and a database trigger (<code>prevent_claim_events_mutation</code>) that makes <code>claim_events</code> strictly append-only.</li>
+<li>Uploaded documents are validated by binary magic bytes (<code>%PDF-</code>, PNG, JPEG), hashed with <code>SHA-256</code>, and saved outside the web root with random storage filenames.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="2-role-of-major-backend--frontend-components">2. Role of Major Backend &amp; Frontend Components</h2>
+<h3 id="21-backend-components-backendapp">2.1 Backend Components (<code>backend/app/</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>File / Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[<code>app/main.py</code>](file:///Users/ishaan/equipsure/backend/app/main.py)</td>
+<td>FastAPI application factory, CORS middleware, and router registration (<code>/api/health</code>, <code>/api/auth</code>, <code>/api/claims</code>, <code>/api/notifications</code>, <code>/api/assistant</code>).</td>
+</tr>
+<tr>
+<td>[<code>app/core/security.py</code>](file:///Users/ishaan/equipsure/backend/app/core/security.py) &amp; [<code>deps.py</code>](file:///Users/ishaan/equipsure/backend/app/core/deps.py)</td>
+<td>Bcrypt password hashing, HS256 JWT creation/decoding, and <code>get_current_user</code> dependency (rejects missing/expired tokens and deactivated users with <code>401</code>).</td>
+</tr>
+<tr>
+<td>[<code>app/models/</code>](file:///Users/ishaan/equipsure/backend/app/models/<strong>init</strong>.py)</td>
+<td>SQLAlchemy 2.0 ORM models: <code>Business</code>, <code>User</code>, <code>Policy</code>, <code>Equipment</code>, <code>PolicyEquipment</code>, <code>BillingRecord</code>, <code>Claim</code>, <code>ClaimEvent</code>, <code>ClaimDocument</code>, <code>ClaimSettlement</code>, <code>ClaimMessage</code>, <code>Notification</code>, <code>PolicyClause</code>, <code>ClaimAssessmentRecord</code>.</td>
+</tr>
+<tr>
+<td>[<code>app/integrations/</code>](file:///Users/ishaan/equipsure/backend/app/integrations/submission_checks.py)</td>
+<td><code>MockPolicyCenter</code>, <code>MockBillingCenter</code>, <code>MockClaimCenter</code>, and <code>run_submission_checks</code>.</td>
+</tr>
+<tr>
+<td>[<code>app/workflow/transitions.py</code>](file:///Users/ishaan/equipsure/backend/app/workflow/transitions.py) &amp; [<code>service.py</code>](file:///Users/ishaan/equipsure/backend/app/workflow/service.py)</td>
+<td>State-transition map (<code>ALLOWED_TRANSITIONS</code>), role check (<code>POLICYHOLDER_ACTIONS</code>), <code>change_claim_status</code>, and <code>sync_documents_status</code>.</td>
+</tr>
+<tr>
+<td>[<code>app/services/claims.py</code>](file:///Users/ishaan/equipsure/backend/app/services/claims.py)</td>
+<td>Core claim orchestration: <code>get_claim_for_user</code> (UUID or reference lookup + tenant isolation), <code>register_claim_for_user</code>, <code>verify_claim_for_user</code>, <code>list_claim_history_for_user</code>, <code>assign_officer_to_claim</code>, <code>record_claim_settlement</code>, <code>complete_claim_settlement</code>, and <code>get_rejection_reason</code>.</td>
+</tr>
+<tr>
+<td>[<code>app/services/documents.py</code>](file:///Users/ishaan/equipsure/backend/app/services/documents.py) &amp; [<code>document_storage.py</code>](file:///Users/ishaan/equipsure/backend/app/services/document_storage.py)</td>
+<td>Magic-byte signature inspection (<code>PDF</code>, <code>PNG</code>, <code>JPEG</code>), size enforcement, <code>SHA-256</code> digest calculation, and path-traversal-safe disk read/write.</td>
+</tr>
+<tr>
+<td>[<code>app/services/messaging.py</code>](file:///Users/ishaan/equipsure/backend/app/services/messaging.py)</td>
+<td>Claim message creation/listing and user-scoped in-app notification creation/mark-as-read.</td>
+</tr>
+<tr>
+<td>[<code>app/services/assistant.py</code>](file:///Users/ishaan/equipsure/backend/app/services/assistant.py) &amp; [<code>assessment_service.py</code>](file:///Users/ishaan/equipsure/backend/app/services/assessment_service.py)</td>
+<td>Keyword retrieval over <code>DEMO_CLAUSES</code>, untrusted-input prompt fencing, and strict Pydantic schema validation of advisory AI outputs.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-frontend-components-frontendsrc">2.2 Frontend Components (<code>frontend/src/</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[<code>App.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/App.tsx) &amp; [<code>Login.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/Login.tsx)</td>
+<td>Top-level routing (<code>/login</code>, <code>/</code>, <code>/notifications</code>), health check badge, in-memory JWT storage, and current-user profile bar.</td>
+</tr>
+<tr>
+<td>[<code>ClaimRegistrationPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/ClaimRegistrationPanel.tsx)</td>
+<td>Policyholder-only form (<code>GET /api/claims/options</code>, <code>POST /api/claims</code>) to register new claims with real-time eligibility feedback.</td>
+</tr>
+<tr>
+<td>[<code>ClaimList.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/ClaimList.tsx)</td>
+<td>Tabular dashboard showing claim reference, status chip, assigned officer name, incident date, and amount claimed.</td>
+</tr>
+<tr>
+<td>[<code>ClaimView.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/ClaimView.tsx)</td>
+<td>Claim workspace container displaying the claim summary card (including assigned officer and <code>rejection_reason</code> when rejected) and mounting all child workflow panels.</td>
+</tr>
+<tr>
+<td>[<code>ClaimVerificationPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/ClaimVerificationPanel.tsx)</td>
+<td>Displays simulated PolicyCenter (<code>MOCK_POLICYCENTER</code>) and BillingCenter (<code>MOCK_BILLINGCENTER</code>) verification cards.</td>
+</tr>
+<tr>
+<td>[<code>OfficerAssignmentPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/OfficerAssignmentPanel.tsx)</td>
+<td>Officer-only panel (<code>OPS</code>/<code>ADMIN</code>) to assign an active officer/investigator and optionally advance <code>UNDER_REVIEW</code> → <code>INVESTIGATION_ASSIGNED</code>.</td>
+</tr>
+<tr>
+<td>[<code>ClaimStatusPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/ClaimStatusPanel.tsx)</td>
+<td>Role-aware transition control: lets <code>OPS</code>/<code>ADMIN</code> advance legal workflow states and lets <code>POLICYHOLDER</code> withdraw open claims (<code>WITHDRAWN</code>) with a mandatory reason.</td>
+</tr>
+<tr>
+<td>[<code>SettlementPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/SettlementPanel.tsx)</td>
+<td>Displays simulated <code>MOCK_CLAIMCENTER</code> settlement status (<code>INR</code> <code>₹</code> default, plus <code>USD</code>/<code>EUR</code>/<code>GBP</code>) and provides <code>OPS</code>/<code>ADMIN</code> forms to initiate and complete settlements.</td>
+</tr>
+<tr>
+<td>[<code>ClaimHistoryPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/ClaimHistoryPanel.tsx)</td>
+<td>Chronological timeline of append-only <code>claim_events</code> showing actor badges (<code>Policyholder</code>, <code>Claim Officer (OPS)</code>, <code>System automated</code>) and explanations.</td>
+</tr>
+<tr>
+<td>[<code>DocumentPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/DocumentPanel.tsx)</td>
+<td>Displays required document checklist (<code>INVOICE</code>, <code>PHOTO</code>), lists uploaded documents with sizes/timestamps, downloads files, and uploads new evidence.</td>
+</tr>
+<tr>
+<td>[<code>MessagesPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/MessagesPanel.tsx) &amp; [<code>NotificationsPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/NotificationsPanel.tsx)</td>
+<td>Claim discussion thread and user-scoped notification center with <code>Mark as read</code>.</td>
+</tr>
+<tr>
+<td>[<code>AssessmentPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/AssessmentPanel.tsx) &amp; [<code>AssistantPanel.tsx</code>](file:///Users/ishaan/equipsure/frontend/src/AssistantPanel.tsx)</td>
+<td>Advisory AI claim assessment (<code>OPS</code>/<code>ADMIN</code>) and policy clause Q&amp;A assistant.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3-database-entity-relationships">3. Database Entity Relationships</h2>
+<ol>
+<li><strong><code>Business</code> (1) → (N) <code>User</code>, <code>Policy</code>, <code>Equipment</code>, <code>Claim</code>:</strong>
+<ul>
+<li>Every <code>POLICYHOLDER</code> user belongs to exactly one <code>Business</code> (<code>ck_users_policyholder_requires_business</code>). <code>OPS</code> and <code>ADMIN</code> users may have <code>business_id IS NULL</code>.</li>
+</ul>
+</li>
+<li><strong><code>Policy</code> (M) ↔ (N) <code>Equipment</code> via <code>PolicyEquipment</code>:</strong>
+<ul>
+<li>Defines which equipment items are covered under a policy (<code>composite PK (policy_id, equipment_id)</code>).</li>
+</ul>
+</li>
+<li><strong><code>Policy</code> (1) → (N) <code>BillingRecord</code>:</strong>
+<ul>
+<li>Tracks billing periods (<code>period_start</code>, <code>period_end</code>, <code>due_date</code>, <code>amount_due</code>, <code>amount_paid</code>, <code>status</code>). Contains no payment card or bank account columns.</li>
+</ul>
+</li>
+<li><strong><code>Claim</code> (N) → (1) <code>Business</code>, <code>Policy</code>, <code>Equipment</code>, and optional <code>User</code> (<code>assigned_officer_id</code>):</strong>
+<ul>
+<li>Stores <code>reference</code> (<code>UNIQUE</code>), <code>status</code>, <code>incident_date</code>, <code>incident_description</code>, <code>amount_claimed &gt; 0</code>, and paired assignment columns (<code>(assigned_officer_id IS NULL) = (assigned_at IS NULL)</code>).</li>
+</ul>
+</li>
+<li><strong><code>Claim</code> (1) → (N) <code>ClaimEvent</code>, <code>ClaimDocument</code>, <code>ClaimMessage</code>, <code>Notification</code>:</strong>
+<ul>
+<li><code>claim_events</code> is protected by PostgreSQL trigger <code>trg_claim_events_append_only</code> (<code>prevent_claim_events_mutation()</code>), which raises an exception on any <code>UPDATE</code> or <code>DELETE</code>.</li>
+</ul>
+</li>
+<li><strong><code>Claim</code> (1) → (0..1) <code>ClaimSettlement</code> (<code>claim_settlements</code>):</strong>
+<ul>
+<li>Enforces at most one settlement per claim (<code>UNIQUE(claim_id)</code>), unique <code>settlement_reference</code> (<code>STL-XXXXXX</code>), <code>amount &gt; 0</code>, <code>currency IN ('INR', 'USD', 'EUR', 'GBP')</code>, <code>status IN ('IN_PROGRESS', 'SETTLED')</code>, and <code>(status = 'SETTLED') = (settled_at IS NOT NULL)</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="4-technology-stack--rationale">4. Technology Stack &amp; Rationale</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Why It Was Chosen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Backend Framework</strong></td>
+<td><strong>FastAPI (Python 3.11+)</strong></td>
+<td>Automatic Pydantic request/response validation, dependency injection (<code>Depends(get_current_user)</code>, <code>Depends(get_db)</code>), and built-in OpenAPI documentation (<code>/docs</code>).</td>
+</tr>
+<tr>
+<td><strong>ORM &amp; Migrations</strong></td>
+<td><strong>SQLAlchemy 2.0 + Alembic</strong></td>
+<td>Strongly typed declarative models, explicit transaction and savepoint control (<code>begin_nested()</code>), and versioned schema migrations (<code>0001</code>–<code>0006</code>).</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td><strong>PostgreSQL 16 (Docker)</strong></td>
+<td>Enforces ACID transactions, <code>UUID</code> primary keys, <code>Numeric(12, 2)</code> currency precision, check constraints, and PL/pgSQL triggers (<code>claim_events</code> immutability).</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td><strong>Bcrypt + PyJWT (HS256)</strong></td>
+<td>Industry-standard salted password hashing and stateless signed bearer tokens with expiration (<code>JWT_EXPIRE_MINUTES</code>).</td>
+</tr>
+<tr>
+<td><strong>Frontend</strong></td>
+<td><strong>React 19 + TypeScript + Vite</strong></td>
+<td>Strict compile-time type safety (<code>tsc -b</code>), fast HMR development server, and clean component modularity without heavy UI framework bloat.</td>
+</tr>
+<tr>
+<td><strong>Testing</strong></td>
+<td><strong>Pytest + FastAPI <code>TestClient</code></strong></td>
+<td>Runs against a dedicated <code>equipsure_test</code> PostgreSQL instance with per-test transactional rollback (<code>conftest.py</code>) so tests are fast, isolated, and never touch development data.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="5-complete-api-endpoint-reference">5. Complete API Endpoint Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Method &amp; Path</th>
+<th>Access Roles</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/health</code></td>
+<td>Public</td>
+<td>Liveness check (<code>{&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;equipsure-api&quot;}</code>).</td>
+</tr>
+<tr>
+<td><code>POST /api/auth/login</code></td>
+<td>Public</td>
+<td>Authenticates email/password and returns <code>{access_token, token_type, expires_in}</code>.</td>
+</tr>
+<tr>
+<td><code>GET /api/auth/me</code></td>
+<td>Authenticated</td>
+<td>Returns current active user profile (<code>id</code>, <code>email</code>, <code>full_name</code>, <code>role</code>, <code>business_id</code>).</td>
+</tr>
+<tr>
+<td><code>GET /api/claims</code></td>
+<td><code>POLICYHOLDER</code> (own business), <code>OPS</code>, <code>ADMIN</code> (all)</td>
+<td>Lists claims with <code>status</code>, <code>amount_claimed</code>, and <code>assigned_officer_name</code>.</td>
+</tr>
+<tr>
+<td><code>POST /api/claims</code></td>
+<td><code>POLICYHOLDER</code> only</td>
+<td>Runs <code>run_submission_checks</code>, allocates <code>CLM-XXXXXX</code>, and creates a <code>SUBMITTED</code> claim + initial <code>ClaimEvent</code>.</td>
+</tr>
+<tr>
+<td><code>GET /api/claims/options</code></td>
+<td><code>POLICYHOLDER</code> only</td>
+<td>Lists the policyholder's business policies and equipment for the registration form.</td>
+</tr>
+<tr>
+<td><code>GET /api/claims/officers</code></td>
+<td><code>OPS</code>, <code>ADMIN</code></td>
+<td>Lists active <code>OPS</code> and <code>ADMIN</code> officers available for claim assignment.</td>
+</tr>
+<tr>
+<td><code>GET /api/claims/{claim_id}</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code></td>
+<td>Returns claim detail (accepts UUID or reference), assigned officer fields, and <code>rejection_reason</code>.</td>
+</tr>
+<tr>
+<td><code>GET /api/claims/{claim_id}/verification</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code></td>
+<td>Runs simulated <code>MOCK_POLICYCENTER</code> and <code>MOCK_BILLINGCENTER</code> verification checks.</td>
+</tr>
+<tr>
+<td><code>GET /api/claims/{claim_id}/history</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code></td>
+<td>Returns chronological append-only <code>claim_events</code> timeline.</td>
+</tr>
+<tr>
+<td><code>POST /api/claims/{claim_id}/assignment</code></td>
+<td><code>OPS</code>, <code>ADMIN</code></td>
+<td>Assigns an active officer/investigator, appends a <code>ClaimEvent</code>, and optionally moves <code>UNDER_REVIEW</code> → <code>INVESTIGATION_ASSIGNED</code>.</td>
+</tr>
+<tr>
+<td><code>GET /api/claims/{claim_id}/settlement</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code></td>
+<td>Returns simulated <code>MOCK_CLAIMCENTER</code> settlement tracking envelope (<code>INR</code> default).</td>
+</tr>
+<tr>
+<td><code>POST /api/claims/{claim_id}/settlement</code></td>
+<td><code>OPS</code>, <code>ADMIN</code></td>
+<td>Creates a simulated settlement (<code>STL-XXXXXX</code>) for an <code>APPROVED</code> claim and transitions to <code>SETTLEMENT_IN_PROGRESS</code> (or <code>SETTLED</code>).</td>
+</tr>
+<tr>
+<td><code>PATCH /api/claims/{claim_id}/settlement</code></td>
+<td><code>OPS</code>, <code>ADMIN</code></td>
+<td>Completes an <code>IN_PROGRESS</code> settlement, sets <code>settled_at</code>, and transitions claim to <code>SETTLED</code>.</td>
+</tr>
+<tr>
+<td><code>POST /api/claims/{claim_id}/status</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code> (<code>WITHDRAWN</code> only)</td>
+<td>Transitions claim status along <code>ALLOWED_TRANSITIONS</code>, appends <code>ClaimEvent</code>, and notifies active policyholders.</td>
+</tr>
+<tr>
+<td><code>GET /api/claims/{claim_id}/checklist</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code></td>
+<td>Returns required (<code>INVOICE</code>, <code>PHOTO</code>), present, and missing document types.</td>
+</tr>
+<tr>
+<td><code>GET /api/claims/{claim_id}/documents</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code></td>
+<td>Lists uploaded document metadata (<code>id</code>, <code>document_type</code>, <code>original_filename</code>, <code>size_bytes</code>, <code>uploaded_at</code>).</td>
+</tr>
+<tr>
+<td><code>POST /api/claims/{claim_id}/documents</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code></td>
+<td>Validates magic bytes &amp; size, stores file privately, records <code>ClaimDocument</code>, and runs <code>sync_documents_status</code>.</td>
+</tr>
+<tr>
+<td><code>GET /api/claims/{claim_id}/documents/{doc_id}</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code></td>
+<td>Downloads raw document bytes with <code>Content-Disposition: attachment</code> and <code>X-Content-Type-Options: nosniff</code>.</td>
+</tr>
+<tr>
+<td><code>GET/POST /api/claims/{claim_id}/messages</code></td>
+<td><code>OPS</code>, <code>ADMIN</code>, owning <code>POLICYHOLDER</code></td>
+<td>Lists or posts messages on a claim thread.</td>
+</tr>
+<tr>
+<td><code>POST /api/claims/{claim_id}/assessment</code></td>
+<td><code>OPS</code>, <code>ADMIN</code></td>
+<td>Runs advisory AI claim assessment validated against approved demo clauses.</td>
+</tr>
+<tr>
+<td><code>POST /api/assistant/ask</code></td>
+<td>Authenticated</td>
+<td>Answers policy questions citing retrieved demo clause IDs (<code>advisory_only: true</code>).</td>
+</tr>
+<tr>
+<td><code>GET /api/notifications</code> &amp; <code>PATCH /api/notifications/{id}/read</code></td>
+<td>Authenticated (own notifications)</td>
+<td>Lists user notifications and marks a notification as read.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="6-security--tenant-isolation-design">6. Security &amp; Tenant-Isolation Design</h2>
+<ol>
+<li><strong>Anti-Enumeration Tenant Isolation (<code>404</code> vs <code>403</code>):</strong>
+<ul>
+<li>[<code>get_claim_for_user</code>](file:///Users/ishaan/equipsure/backend/app/services/claims.py#L156-L185) filters claims by <code>claim.business_id == user.business_id</code> whenever <code>user.role == &quot;POLICYHOLDER&quot;</code>. If a policyholder requests or mutates another business's claim, the API returns <strong><code>404 Not Found</code></strong> rather than <code>403 Forbidden</code>, preventing cross-tenant claim ID or reference enumeration.</li>
+</ul>
+</li>
+<li><strong>Role-Based Access Control (RBAC):</strong>
+<ul>
+<li>Even if a policyholder crafts a direct HTTP request to <code>POST /api/claims/{id}/status</code> to approve their own claim, <code>check_transition</code> rejects it (<code>Policyholders may only withdraw a claim</code>, HTTP <code>422</code>).</li>
+<li>Officer-only endpoints (<code>/assignment</code>, <code>POST/PATCH /settlement</code>, <code>/assessment</code>, <code>/officers</code>) enforce <code>user.role in {&quot;OPS&quot;, &quot;ADMIN&quot;}</code> and return <code>403 Forbidden</code> to policyholders.</li>
+</ul>
+</li>
+<li><strong>Upload Hardening:</strong>
+<ul>
+<li>[<code>validate_upload</code>](file:///Users/ishaan/equipsure/backend/app/services/documents.py) inspects actual binary magic headers (<code>%PDF-</code>, <code>\x89PNG\r\n\x1a\n</code>, <code>\xff\xd8\xff</code>) rather than trusting the client's <code>Content-Type</code> or filename extension, blocks executables (<code>MZ</code>), strips path traversal characters, and stores files under random hex names outside the web root.</li>
+</ul>
+</li>
+<li><strong>Prompt-Injection Defense in Advisory AI:</strong>
+<ul>
+<li>User-supplied incident descriptions and questions are wrapped in untrusted delimiters, and [<code>assessment.py</code>](file:///Users/ishaan/equipsure/backend/app/services/assessment.py) / [<code>assistant.py</code>](file:///Users/ishaan/equipsure/backend/app/services/assistant.py) reject any response that cites an unapproved or unretrieved clause ID or sets <code>advisory_only</code> to <code>False</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="7-testing-strategy--actual-test-results">7. Testing Strategy &amp; Actual Test Results</h2>
+<ul>
+<li><strong>Database Isolation:</strong> All backend tests run against <code>equipsure_test</code> (migrated to head <code>0006</code> at session start and downgraded to <code>base</code> at session teardown in [<code>conftest.py</code>](file:///Users/ishaan/equipsure/backend/tests/conftest.py)). Each test executes inside an uncommitted transaction (<code>connection.begin()</code>) that rolls back after the test.</li>
+<li><strong>Actual Verification Results:</strong>
+<ul>
+<li><strong>Backend Test Suite (<code>cd backend &amp;&amp; .venv/bin/pytest -v</code>):</strong> <strong><code>295 passed</code> in <code>34.87s</code> (Exit code <code>0</code>)</strong> across 26 test modules covering schema constraints, append-only triggers, auth, RBAC, tenant isolation, mock Guidewire adapters, submission checks, claim registration, officer verification, document upload/download, officer assignment, simulated settlement tracking, workflow state machine, messaging, notifications, and AI guardrails.</li>
+<li><strong>Frontend Build (<code>cd frontend &amp;&amp; npm run build</code>):</strong> <strong>Exit code <code>0</code></strong> (<code>tsc -b &amp;&amp; vite build</code>, 39 modules transformed cleanly).</li>
+<li><strong>Frontend Lint (<code>cd frontend &amp;&amp; npm run lint</code>):</strong> <strong>Exit code <code>0</code></strong> (0 errors, 0 warnings).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="8-twenty-likely-viva-questions--model-answers">8. Twenty Likely Viva Questions &amp; Model Answers</h2>
+<ol>
+<li>
+<p><strong>Q: How does EquipSure align with Guidewire InsuranceSuite?</strong></p>
+<ul>
+<li><strong>A:</strong> Guidewire InsuranceSuite separates core operations into <strong>PolicyCenter</strong> (policy lifecycle &amp; coverage), <strong>BillingCenter</strong> (premium billing &amp; delinquency), and <strong>ClaimCenter</strong> (FNOL claim intake, investigation, workflow, and settlement). EquipSure mirrors this separation through three protocol-backed adapter modules (<code>MockPolicyCenter</code>, <code>MockBillingCenter</code>, <code>MockClaimCenter</code>) that return a standardized <code>IntegrationResult</code> envelope labeled with its source (<code>MOCK_POLICYCENTER</code>, <code>MOCK_BILLINGCENTER</code>, <code>MOCK_CLAIMCENTER</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: Are your Guidewire integrations connected to a live Guidewire server?</strong></p>
+<ul>
+<li><strong>A:</strong> No. They are simulated local adapters backed by PostgreSQL tables (<code>policies</code>, <code>policy_equipment</code>, <code>billing_records</code>, <code>claims</code>, <code>claim_settlements</code>). Every API response and UI card explicitly sets <code>simulated: true</code> so simulated checks are never misrepresented as live insurer connections.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How could the simulated adapters be replaced with live Guidewire REST APIs in the future?</strong></p>
+<ul>
+<li><strong>A:</strong> [<code>backend/app/integrations/base.py</code>](file:///Users/ishaan/equipsure/backend/app/integrations/base.py) defines <code>Protocol</code> interfaces (<code>PolicyCenterClient</code>, <code>BillingCenterClient</code>, <code>ClaimCenterClient</code>) returning <code>IntegrationResult(source, ok, data, reason)</code>. A live HTTP client implementing those methods can be swapped in without changing the route or workflow callers.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: What happens step-by-step when a policyholder submits <code>POST /api/claims</code>?</strong></p>
+<ul>
+<li><strong>A:</strong> First, <code>register_claim_for_user</code> verifies the caller has role <code>POLICYHOLDER</code> and belongs to a business. Second, it runs <code>run_submission_checks</code>, which calls <code>MockPolicyCenter.check_validity</code> (policy is <code>ACTIVE</code> and <code>incident_date</code> is within <code>start_date</code>..<code>end_date</code>), <code>MockPolicyCenter.is_equipment_covered</code> (<code>policy_equipment</code> link exists), and <code>MockBillingCenter.get_account_status</code> (account is not <code>OVERDUE</code>). Third, if all checks pass, it generates a unique <code>CLM-XXXXXX</code> reference verified via <code>MockClaimCenter.register_claim</code>, inserts the <code>Claim</code> in <code>SUBMITTED</code> status, and writes the initial <code>ClaimEvent</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How does the billing delinquency rule work in <code>MockBillingCenter</code>?</strong></p>
+<ul>
+<li><strong>A:</strong> For each <code>BillingRecord</code> on a policy, if <code>amount_paid &gt;= amount_due</code>, the effective status is <code>PAID</code>. Otherwise, if <code>due_date &lt; on_date</code>, the record is <code>OVERDUE</code>; if <code>due_date &gt;= on_date</code>, it is <code>DUE</code>. If any record is <code>OVERDUE</code>, the account status is <code>OVERDUE</code> and claim registration is rejected with HTTP <code>422</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How do you prevent a policyholder from approving their own claim via the API?</strong></p>
+<ul>
+<li><strong>A:</strong> In [<code>transitions.py</code>](file:///Users/ishaan/equipsure/backend/app/workflow/transitions.py#L49-L69), <code>POLICYHOLDER_ACTIONS</code> contains only <code>ClaimStatus.WITHDRAWN</code>. <code>check_transition</code> checks <code>if actor_role == UserRole.POLICYHOLDER and target not in POLICYHOLDER_ACTIONS</code> and raises <code>TransitionError</code>, which returns HTTP <code>422</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: Why does EquipSure return <code>404 Not Found</code> instead of <code>403 Forbidden</code> when a policyholder accesses another business's claim?</strong></p>
+<ul>
+<li><strong>A:</strong> Returning <code>403</code> would confirm that a claim UUID or reference exists for another business (an information-disclosure vulnerability). Filtering by <code>business_id</code> inside <code>get_claim_for_user</code> and returning <code>404</code> ensures cross-tenant isolation without leaking resource existence.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How is the audit trail in <code>claim_events</code> protected against tampering?</strong></p>
+<ul>
+<li><strong>A:</strong> Migration <code>0001_initial_schema.py</code> installs a PostgreSQL <code>BEFORE UPDATE OR DELETE</code> trigger (<code>trg_claim_events_append_only</code>) executing <code>prevent_claim_events_mutation()</code>, which aborts any <code>UPDATE</code> or <code>DELETE</code> statement on <code>claim_events</code> at the database engine level.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How does automatic document status synchronization work?</strong></p>
+<ul>
+<li><strong>A:</strong> Required documents are <code>INVOICE</code> and <code>PHOTO</code> (<code>checklist.py</code>). When a file is uploaded (<code>POST /api/claims/{id}/documents</code>), <code>sync_documents_status</code> checks which document types are present. If the claim is in <code>UNDER_VERIFICATION</code> and required documents are still missing, <code>SYSTEM</code> moves it to <code>DOCUMENTS_REQUIRED</code>. Once both <code>INVOICE</code> and <code>PHOTO</code> are present on a <code>DOCUMENTS_REQUIRED</code> claim, <code>SYSTEM</code> automatically moves it back to <code>UNDER_VERIFICATION</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How does EquipSure validate uploaded files against malicious uploads?</strong></p>
+<ul>
+<li><strong>A:</strong> <code>validate_upload</code> in <code>documents.py</code> enforces a 10 MB stream limit (<code>413</code>), inspects the binary magic bytes of the file buffer (accepting only <code>%PDF-</code>, <code>\x89PNG\r\n\x1a\n</code>, or JPEG <code>\xff\xd8\xff</code>), verifies that the magic bytes match the declared <code>Content-Type</code>, computes a <code>SHA-256</code> hash, and saves the file under a random UUID/hex storage name with <code>X-Content-Type-Options: nosniff</code> on download.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How is officer assignment modeled in the database?</strong></p>
+<ul>
+<li><strong>A:</strong> Migration <code>0006_assignment_and_settlement.py</code> adds <code>assigned_officer_id</code> (FK to <code>users.id</code>) and <code>assigned_at</code> (<code>TIMESTAMPTZ</code>) to <code>claims</code>, enforced by <code>CheckConstraint(&quot;(assigned_officer_id IS NULL) = (assigned_at IS NULL)&quot;, name=&quot;ck_claims_assignment_pair&quot;)</code> so neither column can be set without the other.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: What happens when an officer assigns an investigator to a claim in <code>UNDER_REVIEW</code> status?</strong></p>
+<ul>
+<li><strong>A:</strong> <code>assign_officer_to_claim</code> validates that the target user is an active <code>OPS</code> or <code>ADMIN</code> user, sets <code>assigned_officer_id</code> and <code>assigned_at</code>, and—when <code>move_to_investigation=True</code>—calls <code>change_claim_status</code> to transition <code>UNDER_REVIEW</code> → <code>INVESTIGATION_ASSIGNED</code>, recording the audit event and notifying the policyholder.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: Can an officer reassign an investigator after a claim is <code>APPROVED</code>, <code>REJECTED</code>, or <code>SETTLED</code>?</strong></p>
+<ul>
+<li><strong>A:</strong> No. <code>TERMINAL_OR_POST_DECISION_ASSIGNMENT_STATUSES</code> blocks assignment on <code>APPROVED</code>, <code>REJECTED</code>, <code>SETTLEMENT_IN_PROGRESS</code>, <code>SETTLED</code>, <code>CLOSED</code>, and <code>WITHDRAWN</code> claims with HTTP <code>422</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: What validations are enforced when recording a simulated settlement?</strong></p>
+<ul>
+<li><strong>A:</strong> <code>record_claim_settlement</code> verifies that: (1) the caller is <code>OPS</code> or <code>ADMIN</code>, (2) no settlement already exists for the claim (<code>UniqueConstraint</code> on <code>claim_id</code>), (3) the claim is in <code>APPROVED</code> (or <code>SETTLEMENT_IN_PROGRESS</code>) status, (4) the currency is in <code>{'INR', 'USD', 'EUR', 'GBP'}</code> (default <code>INR</code>), and (5) <code>0 &lt; amount &lt;= min(claim.amount_claimed, policy.coverage_limit, MAX_CLAIM_AMOUNT)</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: Why does <code>POST /api/claims/{claim_id}/status</code> block direct transitions to <code>SETTLEMENT_IN_PROGRESS</code> and <code>SETTLED</code>?</strong></p>
+<ul>
+<li><strong>A:</strong> If an officer could change <code>claim.status</code> to <code>SETTLEMENT_IN_PROGRESS</code> or <code>SETTLED</code> through the generic <code>/status</code> endpoint, the claim could reach <code>SETTLED</code> without a corresponding <code>ClaimSettlement</code> row in <code>claim_settlements</code> (or leave an existing settlement row stuck in <code>IN_PROGRESS</code>). Blocking those two targets on <code>/status</code> forces all settlement state transitions through <code>POST /settlement</code> and <code>PATCH /settlement</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How are rejection reasons stored and displayed?</strong></p>
+<ul>
+<li><strong>A:</strong> Every status transition requires a non-empty <code>explanation</code> stored in <code>claim_events</code>. When a claim is <code>REJECTED</code> (or subsequently <code>CLOSED</code>), <code>get_rejection_reason</code> queries the latest <code>ClaimEvent</code> where <code>new_status == 'REJECTED'</code> and exposes <code>rejection_reason</code> directly in <code>GET /api/claims/{claim_id}</code> and the <code>ClaimView</code> summary card, in addition to the full <code>ClaimHistoryPanel</code> timeline.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How does the Policy Assistant avoid hallucinating policy clauses?</strong></p>
+<ul>
+<li><strong>A:</strong> <code>assistant_retrieval.py</code> performs deterministic keyword retrieval over the approved <code>DEMO_CLAUSES</code>. <code>assistant.py</code> then validates the structured response (<code>AssistantResponse</code>) to ensure <code>advisory_only</code> is <code>True</code> and every ID in <code>cited_clause_ids</code> is a subset of the clauses actually retrieved for that query.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: Where is the JWT token stored on the frontend, and why?</strong></p>
+<ul>
+<li><strong>A:</strong> It is held in React component state (<code>const [token, setToken] = useState&lt;string | null&gt;(null)</code> in <code>App.tsx</code>) and passed via the <code>Authorization: Bearer &lt;token&gt;</code> header in <code>apiFetch</code>. Storing it in memory rather than <code>localStorage</code> prevents persistent token extraction if a script injection occurs.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: How do tests avoid corrupting the development database?</strong></p>
+<ul>
+<li><strong>A:</strong> <code>test_database.py</code> points <code>pytest</code> exclusively at <code>equipsure_test</code>, and <code>scripts/seed.py</code> has a guard (<code>check_not_test_database</code>) that refuses to run against <code>equipsure_test</code>. Furthermore, each test in <code>conftest.py</code> wraps its session in an outer transaction that rolls back on teardown.</li>
+</ul>
+</li>
+<li>
+<p><strong>Q: What are the main limitations of the current prototype and how would you extend it?</strong></p>
+<ul>
+<li><strong>A:</strong> (1) Guidewire PolicyCenter, BillingCenter, and ClaimCenter are local database simulations rather than live REST integrations; (2) settlements are simulated records rather than real payment gateway transfers; (3) notifications are in-app rather than email/SMS/WebSocket push; and (4) the policy assistant uses keyword retrieval rather than vector embeddings (<code>pgvector</code>).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="9-limitations--future-improvements">9. Limitations &amp; Future Improvements</h2>
+<table>
+<thead>
+<tr>
+<th>Current Prototype Limitation</th>
+<th>Recommended Production Evolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simulated Guidewire adapters (<code>MOCK_*</code>)</strong></td>
+<td>Implement live REST clients conforming to the <code>Protocol</code> interfaces in <code>backend/app/integrations/base.py</code> with OAuth2 client-credentials and circuit breakers.</td>
+</tr>
+<tr>
+<td><strong>Simulated settlement records (<code>claim_settlements</code>)</strong></td>
+<td>Integrate an asynchronous payout queue with webhook reconciliation (e.g., RazorpayX / Stripe Treasury / bank ISO-20022 batch files).</td>
+</tr>
+<tr>
+<td><strong>In-app polling notifications</strong></td>
+<td>Add WebSocket/SSE push notifications and transactional email/SMS alerts via background workers.</td>
+</tr>
+<tr>
+<td><strong>Keyword-based policy clause retrieval</strong></td>
+<td>Add <code>pgvector</code> embeddings in PostgreSQL for semantic clause retrieval while retaining strict citation allowlist validation.</td>
+</tr>
+<tr>
+<td><strong>In-memory JWT without refresh rotation</strong></td>
+<td>Add <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code> refresh token cookies with short-lived in-memory access tokens.</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

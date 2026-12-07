@@ -135,6 +135,7 @@ Tests use the separate `equipsure_test` database and never touch development dat
 - **Claim history & append-only audit trail:** `GET /api/claims/{claim_id}/history` and `ClaimHistoryPanel` displaying chronological `claim_events` protected by a PostgreSQL append-only trigger.
 - **Policyholder–officer messaging & notifications:** `GET/POST /api/claims/{claim_id}/messages` (`MessagesPanel`) and `GET /api/notifications` + `PATCH /api/notifications/{id}/read` (`NotificationsPanel`), notifying all active policyholders of a business on claim status changes.
 - **Policy assistant & advisory AI assessment:** Keyword-retrieval policy assistant (`AssistantPanel`) and officer-only advisory claim assessment (`AssessmentPanel`) validated against approved demo clause IDs (`AI_PROVIDER=gemini` by default; model is configurable with `GEMINI_MODEL`).
+- **Policy endorsements:** Policyholders can request sum-insured, coverage, and equipment changes; the backend previews revised annual premium through the existing premium calculator and records an explicitly indicative remaining-days adjustment. OPS/Admin reviews, requests information, approves (which applies the change transactionally), or rejects. Policy versions retain full snapshots, and endorsement events are append-only. Configure demo limits with `ENDORSEMENT_MIN_SUM_INSURED`, `ENDORSEMENT_MAX_SUM_INSURED`, and `ENDORSEMENT_PRORATION_METHOD`.
 
 ## Not yet implemented
 
@@ -144,11 +145,13 @@ Tests use the separate `equipsure_test` database and never touch development dat
 - Retrieval-augmented generation with vector embeddings.
 - Email/SMS or push notifications outside the in-app notification center.
 - Gemini is the default provider; automated tests use deterministic fake-provider fixtures.
+- Endorsement adjustments are illustrative only. The prototype uses a straight-line remaining-calendar-days fraction of the annual premium difference; it does not bill an additional amount or issue a refund.
 
 ## Troubleshooting
 
 - `ModuleNotFoundError: No module named 'app'`: run `pytest` or `uvicorn` from inside `backend/`.
 - `zsh: command not found: docker`: run `export PATH="$HOME/.docker/bin:$PATH"` in that terminal.
 - Frontend shows "API unreachable": check the backend is running on port 8000.
+- If port 8000 is occupied, run Uvicorn on port 8001 and set `frontend/.env.local` to `VITE_API_BASE_URL=http://localhost:8001`; restart Vite after changing the file.
 - Login says "Sign-in failed": check you typed the password from `.env` for that account.
 - `npm run build` or `npm run lint` says "Missing script": you are in the project root; run them from `frontend/`.

@@ -17,6 +17,7 @@ from app.models import (
     Equipment,
     Policy,
     PolicyEquipment,
+    PolicyVersion,
     User,
 )
 from app.models.enums import (
@@ -27,6 +28,7 @@ from app.models.enums import (
     PolicyStatus,
     UserRole,
 )
+from app.services.clause_seed import seed_demo_clauses
 from app.workflow.service import change_claim_status
 from app.workflow.transitions import TransitionError
 
@@ -158,6 +160,8 @@ def seed_policy(session: Session, business: Business) -> Policy:
             premium_amount=Decimal("1200.00"),
             deductible_amount=Decimal("500.00"),
             coverage_limit=Decimal("50000.00"),
+            coverage_level="BASIC",
+            current_version=1,
         )
         session.add(policy)
         print("policy: created")
@@ -176,8 +180,55 @@ def seed_policy_equipment(session: Session, policy: Policy, equipment_list: list
             )
         ).scalar_one_or_none()
         if existing is None:
-            session.add(PolicyEquipment(policy_id=policy.id, equipment_id=equipment.id))
+            session.add(PolicyEquipment(
+                policy_id=policy.id,
+                equipment_id=equipment.id,
+                sum_insured=policy.coverage_limit / len(equipment_list),
+                age_years=0,
+            ))
             created = True
+
+    session.flush()
+    version = session.execute(
+        select(PolicyVersion).where(
+            PolicyVersion.policy_id == policy.id,
+            PolicyVersion.version_number == policy.current_version,
+        )
+    ).scalar_one_or_none()
+    if version is None:
+        links = session.execute(
+            select(PolicyEquipment, Equipment)
+            .join(Equipment, Equipment.id == PolicyEquipment.equipment_id)
+            .where(PolicyEquipment.policy_id == policy.id)
+        ).all()
+        session.add(PolicyVersion(
+            policy_id=policy.id,
+            version_number=policy.current_version,
+            policy_snapshot={
+                "policy_number": policy.policy_number,
+                "status": policy.status,
+                "start_date": policy.start_date.isoformat(),
+                "end_date": policy.end_date.isoformat(),
+                "sum_insured": str(policy.coverage_limit),
+                "coverage_level": policy.coverage_level,
+                "annual_premium": str(policy.premium_amount),
+                "deductible_amount": str(policy.deductible_amount),
+                "equipment": [
+                    {
+                        "id": str(item.id), "category": item.category,
+                        "description": item.description, "serial_number": item.serial_number,
+                        "purchase_date": item.purchase_date.isoformat() if item.purchase_date else None,
+                        "sum_insured": str(link.sum_insured), "age_years": link.age_years,
+                    }
+                    for link, item in links
+                ],
+            },
+            sum_insured=policy.coverage_limit,
+            coverage_level=policy.coverage_level,
+            annual_premium=policy.premium_amount,
+            effective_from=policy.start_date,
+            created_by_user_id=None,
+        ))
 
     print("policy_equipment: created" if created else "policy_equipment: exists")
 
@@ -333,6 +384,8 @@ def main() -> None:
             seed_billing(session, policy)
             seed_claim(session, business, policy, equipment_list, users)
             seed_review_claim(session, business, policy, equipment_list, users)
+            clauses_inserted = seed_demo_clauses(session)
+            print(f"clauses: {clauses_inserted} inserted")
             session.commit()
     finally:
         engine.dispose()

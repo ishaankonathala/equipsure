@@ -5,6 +5,7 @@ from google import genai
 
 from app.ai.gemini_provider import GeminiProvider
 from app.ai.provider import AIProviderError, AIResponse
+from app.core.config import settings
 
 
 class FakeModels:
@@ -12,9 +13,11 @@ class FakeModels:
         self.response = response
         self.error = error
         self.calls = []
+        self.configs = []
 
-    def generate_content(self, *, model, contents):
+    def generate_content(self, *, model, contents, config=None):
         self.calls.append((model, contents))
+        self.configs.append(config)
         if self.error is not None:
             raise self.error
         return self.response
@@ -58,7 +61,8 @@ def test_request_text_combines_schema_hint_and_prompt(monkeypatch):
 
     provider.complete("p", "s")
 
-    assert fake_models.calls == [("gemini-2.5-flash", "s\n\np")]
+    assert fake_models.calls == [(settings.gemini_model, "s\n\np")]
+    assert fake_models.configs == [{"response_mime_type": "application/json"}]
 
 
 def test_sdk_error_is_wrapped_without_message(monkeypatch):
@@ -73,14 +77,14 @@ def test_sdk_error_is_wrapped_without_message(monkeypatch):
     assert "secret prompt text" not in str(exc_info.value)
 
 
-def test_empty_sdk_text_becomes_empty_string(monkeypatch):
-    fake_models = FakeModels(response=SimpleNamespace(text=None))
-    _patch_client(monkeypatch, FakeClient(fake_models))
-    provider = GeminiProvider(api_key="test-key")
+def test_empty_sdk_text_raises_provider_error(monkeypatch):
+    for empty_val in (None, "", "   ", "\t\n"):
+        fake_models = FakeModels(response=SimpleNamespace(text=empty_val))
+        _patch_client(monkeypatch, FakeClient(fake_models))
+        provider = GeminiProvider(api_key="test-key")
 
-    result = provider.complete("p", "s")
-
-    assert result.text == ""
+        with pytest.raises(AIProviderError, match="Gemini returned an empty response"):
+            provider.complete("p", "s")
 
 
 def test_key_not_exposed_in_public_attributes(monkeypatch):

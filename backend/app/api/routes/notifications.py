@@ -16,6 +16,7 @@ def _notification_payload(notification: Notification) -> dict:
         "id": str(notification.id),
         "user_id": str(notification.user_id),
         "claim_id": str(notification.claim_id) if notification.claim_id else None,
+        "endorsement_id": str(notification.endorsement_id) if notification.endorsement_id else None,
         "kind": notification.kind,
         "message": notification.message,
         "read_at": notification.read_at.isoformat() if notification.read_at else None,

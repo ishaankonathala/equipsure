@@ -8,6 +8,8 @@ import ClaimList from './ClaimList'
 import ClaimRegistrationPanel from './ClaimRegistrationPanel'
 import ClaimView from './ClaimView'
 import ComparePanel from './ComparePanel'
+import CustomerPortal from './CustomerPortal'
+import EndorsementDashboard from './EndorsementDashboard'
 import Login from './Login'
 import NotificationsPanel from './NotificationsPanel'
 import type { CurrentUser } from './types'
@@ -219,8 +221,10 @@ function App() {
                     )}
                     <nav className="es-nav">
                       <Link to="/">Dashboard</Link>{' '}
+                      <Link to="/portal">Portal</Link>{' '}
                       <Link to="/compare">Compare</Link>{' '}
                       <Link to="/notifications">Notifications</Link>{' '}
+                      {['OPS', 'ADMIN'].includes(currentUser?.role ?? '') && <Link to="/endorsements">Policy Management</Link>}{' '}
                       <button type="button" onClick={handleLogout}>
                         Logout
                       </button>
@@ -264,6 +268,20 @@ function App() {
                   />
                   <AssistantPanel token={token ?? ''} onUnauthorized={handleLogout} />
                 </>
+              }
+            />
+            <Route
+              path="/portal"
+              element={
+                <CustomerPortal token={token ?? ''} role={currentUser?.role ?? ''} onUnauthorized={handleLogout} />
+              }
+            />
+            <Route
+              path="/endorsements"
+              element={
+                ['OPS', 'ADMIN'].includes(currentUser?.role ?? '')
+                  ? <EndorsementDashboard token={token ?? ''} onUnauthorized={handleLogout} />
+                  : <Navigate to="/" replace />
               }
             />
             <Route

@@ -5,6 +5,7 @@ from app.models.claim import Claim, ClaimEvent
 from app.models.clause import PolicyClause
 from app.models.document import ClaimDocument
 from app.models.equipment import Equipment
+from app.models.endorsement import EndorsementEvent, EndorsementRequest, PolicyVersion
 from app.models.enums import DocumentType, SettlementCurrency, SettlementStatus
 from app.models.image_fingerprint import ImageFingerprint
 from app.models.message import ClaimMessage
@@ -26,9 +27,12 @@ __all__ = [
     "ClaimSettlement",
     "DocumentType",
     "Equipment",
+    "EndorsementEvent",
+    "EndorsementRequest",
     "ImageFingerprint",
     "Notification",
     "Policy",
+    "PolicyVersion",
     "PolicyClause",
     "PolicyEquipment",
     "PremiumQuote",

@@ -1,4 +1,5 @@
 from pathlib import Path
+from decimal import Decimal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
@@ -32,6 +33,9 @@ class Settings(BaseSettings):
     storage_dir: str = "storage"
     max_upload_bytes: int = 10 * 1024 * 1024
     allowed_upload_types: str = "application/pdf,image/jpeg,image/png"
+    endorsement_proration_method: str = "REMAINING_DAYS"
+    endorsement_min_sum_insured: Decimal = Decimal("1.00")
+    endorsement_max_sum_insured: Decimal = Decimal("9999999999.99")
 
     @property
     def cors_origin_list(self) -> list[str]:

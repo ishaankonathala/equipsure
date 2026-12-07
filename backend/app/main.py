@@ -8,6 +8,8 @@ from app.api.routes import (
     claim_images,
     claim_list,
     claims,
+    clauses,
+    endorsements,
     health,
     notifications,
     policies,
@@ -23,7 +25,10 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
         allow_origin_regex=(
-            r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$"
+            r"^https?://(localhost|127\.0\.0\.1|\[::1\]|"
+            r"10(?:\.\d{1,3}){3}|"
+            r"192\.168(?:\.\d{1,3}){2}|"
+            r"172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})(:\d+)?$"
             if settings.app_env == "development"
             else None
         ),
@@ -42,6 +47,8 @@ def create_app() -> FastAPI:
     app.include_router(admin_rates.router, prefix="/api/admin/rates")
     app.include_router(purchases.router, prefix="/api/quotes")
     app.include_router(policies.router, prefix="/api/policies")
+    app.include_router(clauses.router, prefix="/api/clauses")
+    app.include_router(endorsements.router, prefix="/api")
     return app
 
 

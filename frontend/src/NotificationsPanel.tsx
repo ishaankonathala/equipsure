@@ -4,6 +4,7 @@ import { apiFetch } from './api'
 interface Notification {
   id: string
   claim_id: string | null
+  endorsement_id?: string | null
   kind: string
   message: string
   read_at: string | null
